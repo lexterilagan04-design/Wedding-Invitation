@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en" style="overflow: auto;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexter &amp; Jazzle — December 30, 2026</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond, Pinyon Script, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        script: ['"Pinyon Script"', 'cursive'],
+                    },
+                    colors: {
+                        burgundy: {
+                            primary: '#6D1A36',
+                            deep: '#4A0E23',
+                            merlot: '#5A132B',
+                            rosewood: '#9E3B5A',
+                            mauve: '#B86B82',
+                            gold: '#B8860B',
+                            blush: '#F8EFF2',
+                            ivory: '#FDF9FA',
+                            ink: '#1F1216',
+                            muted: '#4A3038',
+                            border: '#E2C6D0',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html,
+        body {
+            background-color: #FDF9FA;
+            color: #1F1216;
+            overflow-x: hidden;
+            scroll-behavior: auto;
+        }
+
+        body.invitation-locked {
+            overflow: hidden;
+            height: 100%;
+        }
+
+        /* Gentle fade-up reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Welcome overlay guarantees top layer & immediate dismissal */
+        #welcomeOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: rgba(253, 249, 250, 0.98);
+            backdrop-filter: blur(10px);
+            transition: opacity 0.28s ease;
+        }
+        #welcomeOverlay.is-closed {
+            display: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            visibility: hidden !important;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-burgundy-ivory text-burgundy-ink selection:bg-burgundy-primary selection:text-white invitation-locked">
+
+    <!-- =====================================================================
+         EASY_SETUP: EDIT YOUR PHOTOS, QR IMAGES, MUSIC & GIFT DETAILS HERE
+         Zero add/upload buttons appear on the guest invitation.
+         ===================================================================== -->
+    <script>
+        const EASY_SETUP = {
+            partner1: "Lexter",
+            partner2: "Jazzle",
+            weddingDateISO: "2026-12-30T14:00:00",
+            displayDate: "December 30, 2026",
+            displayTime: "2:00 PM",
+            cityLocation: "Naujan, Oriental Mindoro",
+
+            // Audio ("Palagi" by TJ Monterde). Falls back safely if missing.
+            musicFile: "palagi.mp3",
+            musicTitle: "Palagi — TJ Monterde",
+
+            // Main Hero & Gallery Photos
+            heroPhoto: "hero.png",
+            photo1: "moment1.jpg",
+            photo2: "moment2.jpg",
+            photo3: "moment3.jpg",
+
+            // Venues
+            ceremonyName: "St. Arnold Janssen Chaplaincy",
+            ceremonyAddress: "Inarawan, Naujan, Oriental Mindoro",
+            ceremonyMapsUrl: "https://maps.app.goo.gl/8aDdbm2rtkWDf2wv8",
+            receptionName: "La Prinsesa",
+            receptionAddress: "Tigkan, Naujan, Oriental Mindoro",
+            receptionMapsUrl: "https://maps.app.goo.gl/hYpkTFMjUJUekrUD6",
+
+            // Monetary Blessing / Gift Details (GCash QR & Bank QR)
+            gcashQrPhoto: "gcash-qr.jpg",
+            gcashName: "Jazzle Roco",
+            gcashNumber: "09759148581",
+            bankQrPhoto: "bank-qr.jpg",
+            bankName: "MariBank",
+            bankAccountName: "Lexter Ilagan",
+            bankNumber: "19825234339"
+        };
+    </script>
+
+    <!-- Hidden HTML5 Audio Element -->
+    <audio id="weddingAudio" loop preload="metadata"></audio>
+
+    <!-- =====================================================================
+         1. FULL-SCREEN WELCOME OVERLAY (#welcomeOverlay)
+         ===================================================================== -->
+    <div id="welcomeOverlay" class="flex items-center justify-center p-4 sm:p-6">
+        <div class="max-w-md w-full bg-white rounded-3xl p-7 sm:p-10 border border-burgundy-border shadow-2xl text-center relative">
+            <div class="w-14 h-14 rounded-full bg-burgundy-blush text-burgundy-primary flex items-center justify-center mx-auto mb-4 border border-burgundy-gold/40">
+                <i data-lucide="heart" class="w-7 h-7"></i>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.28em] text-burgundy-gold font-bold mb-2">
+                You Are Warmly Invited
+            </p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-ink leading-tight mb-2">
+                <span>Lexter</span>
+                <span class="font-script text-burgundy-primary text-5xl mx-1.5">&amp;</span>
+                <span>Jazzle</span>
+            </h2>
+            <p class="font-serif italic text-lg sm:text-xl text-burgundy-muted mb-7">
+                December 30, 2026 &bull; 2:00 PM<br>
+                Naujan, Oriental Mindoro
+            </p>
+
+            <div class="space-y-3">
+                <button
+                    type="button"
+                    id="openInviteBtn"
+                    class="w-full py-3.5 px-6 rounded-full bg-burgundy-primary hover:bg-burgundy-deep active:scale-[0.99] text-white text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold shadow-md transition cursor-pointer flex items-center justify-center gap-2 touch-manipulation"
+                >
+                    <i data-lucide="music" class="w-4 h-4"></i>
+                    <span>Open Invitation &amp; Play Music</span>
+                </button>
+
+                <button
+                    type="button"
+                    id="openSilentBtn"
+                    class="w-full py-3 px-6 rounded-full bg-burgundy-blush hover:bg-burgundy-border/60 active:scale-[0.99] text-burgundy-ink border border-burgundy-border text-xs uppercase tracking-[0.18em] font-semibold transition cursor-pointer touch-manipulation"
+                >
+                    Continue Without Music
+                </button>
+            </div>
+
+            <button
+                type="button"
+                id="skipOverlayLink"
+                class="mt-5 inline-block py-1.5 px-3 text-xs text-burgundy-muted hover:text-burgundy-primary underline underline-offset-4 cursor-pointer touch-manipulation"
+            >
+                Skip welcome screen
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. STICKY NAVIGATION BAR
+         ===================================================================== -->
+    <header id="topNav" class="sticky top-0 z-40 bg-burgundy-ivory/95 backdrop-blur-md border-b border-burgundy-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#hero" data-smooth-link class="font-serif text-2xl sm:text-3xl text-burgundy-ink font-semibold flex items-center gap-1">
+                <span>L</span>
+                <span class="font-script text-burgundy-primary text-3xl sm:text-4xl">&amp;</span>
+                <span>J</span>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-5 lg:space-x-6 text-xs uppercase tracking-[0.18em] font-semibold text-burgundy-ink">
+                <a href="#story" data-smooth-link class="hover:text-burgundy-primary transition">Our Story</a>
+                <a href="#moments" data-smooth-link class="hover:text-burgundy-primary transition">Moments</a>
+                <a href="#schedule" data-smooth-link class="hover:text-burgundy-primary transition">Schedule</a>
+                <a href="#venues" data-smooth-link class="hover:text-burgundy-primary transition">Venues</a>
+                <a href="#dresscode" data-smooth-link class="hover:text-burgundy-primary transition">Dress Code</a>
+                <a href="#gift" data-smooth-link class="px-5 py-2.5 rounded-full bg-burgundy-primary hover:bg-burgundy-deep text-white transition shadow-sm">
+                    Love Gift
+                </a>
+            </nav>
+
+            <button type="button" id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl text-burgundy-ink bg-burgundy-blush border border-burgundy-border cursor-pointer" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-burgundy-border px-6 py-4 space-y-2.5 shadow-md">
+            <a href="#story" data-smooth-link class="mobile-nav-link block py-2 text-xs uppercase tracking-widest font-semibold text-burgundy-ink">Our Story</a>
+            <a href="#moments" data-smooth-link class="mobile-nav-link block py-2 text-xs uppercase tracking-widest font-semibold text-burgundy-ink">Moments</a>
+            <a href="#schedule" data-smooth-link class="mobile-nav-link block py-2 text-xs uppercase tracking-widest font-semibold text-burgundy-ink">Schedule</a>
+            <a href="#venues" data-smooth-link class="mobile-nav-link block py-2 text-xs uppercase tracking-widest font-semibold text-burgundy-ink">Venues</a>
+            <a href="#dresscode" data-smooth-link class="mobile-nav-link block py-2 text-xs uppercase tracking-widest font-semibold text-burgundy-ink">Dress Code</a>
+            <a href="#gift" data-smooth-link class="mobile-nav-link block text-center py-3 rounded-full bg-burgundy-primary text-white text-xs uppercase tracking-widest font-semibold">Love Gift</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. HERO SECTION WITH ARCH PORTRAIT & LIVE COUNTDOWN
+         ===================================================================== -->
+    <section id="hero" class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Subtle Botanical Corner Accents -->
+        <svg class="pointer-events-none absolute -top-6 -left-6 w-44 h-44 sm:w-64 sm:h-64 text-burgundy-primary/10" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <path d="M18 185C35 120 85 65 175 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M55 130C35 110 38 82 62 72C74 96 72 118 55 130Z" fill="currentColor"/>
+            <path d="M98 92C78 72 82 44 106 34C118 58 116 80 98 92Z" fill="currentColor"/>
+            <path d="M76 112C98 118 122 106 128 84C104 78 84 90 76 112Z" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute -bottom-6 -right-6 w-44 h-44 sm:w-64 sm:h-64 text-burgundy-primary/10 rotate-180" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <path d="M18 185C35 120 85 65 175 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M55 130C35 110 38 82 62 72C74 96 72 118 55 130Z" fill="currentColor"/>
+            <path d="M98 92C78 72 82 44 106 34C118 58 116 80 98 92Z" fill="currentColor"/>
+            <path d="M76 112C98 118 122 106 128 84C104 78 84 90 76 112Z" fill="currentColor"/>
+        </svg>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-burgundy-gold font-bold mb-3">
+                Together With Their Families
+            </p>
+
+            <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl text-burgundy-ink font-medium leading-none tracking-tight mb-6">
+                <span>Lexter</span>
+                <span class="font-script text-burgundy-primary text-6xl sm:text-8xl mx-2 sm:mx-3">&amp;</span>
+                <span>Jazzle</span>
+            </h1>
+
+            <!-- Arch-Framed Couple Portrait -->
+            <div class="max-w-xs sm:max-w-sm mx-auto mb-8">
+                <div class="p-2.5 sm:p-3 rounded-t-full rounded-b-3xl bg-white border border-burgundy-border shadow-md">
+                    <div class="aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden bg-burgundy-blush">
+                        <img
+                            id="heroPortraitImg"
+                            src="hero.jpg"
+                            alt="Lexter and Jazzle Wedding Portrait"
+                            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80';"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date, Time & Location Banner -->
+            <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 px-6 sm:px-8 py-4 rounded-3xl sm:rounded-full bg-white border border-burgundy-border shadow-sm mb-10 text-burgundy-ink font-serif text-lg sm:text-xl">
+                <span class="flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4 text-burgundy-primary"></i>
+                    <span>December 30, 2026</span>
+                </span>
+                <span class="hidden sm:inline text-burgundy-gold font-sans text-sm">&bull;</span>
+                <span class="flex items-center gap-2">
+                    <i data-lucide="clock" class="w-4 h-4 text-burgundy-primary"></i>
+                    <span>2:00 PM</span>
+                </span>
+                <span class="hidden sm:inline text-burgundy-gold font-sans text-sm">&bull;</span>
+                <span class="flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-burgundy-primary"></i>
+                    <span>Naujan, Oriental Mindoro</span>
+                </span>
+            </div>
+
+            <!-- Live Countdown -->
+            <div class="max-w-xl mx-auto">
+                <p class="text-xs uppercase tracking-[0.24em] text-burgundy-muted font-semibold mb-4">
+                    Countdown to December 30, 2026 at 2:00 PM
+                </p>
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
+                    <div class="bg-white rounded-2xl p-3 sm:p-5 border border-burgundy-border shadow-sm">
+                        <span id="cdDays" class="block font-serif text-3xl sm:text-4xl font-bold text-burgundy-primary">000</span>
+                        <span class="text-[11px] uppercase tracking-widest text-burgundy-muted font-semibold mt-1 block">Days</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3 sm:p-5 border border-burgundy-border shadow-sm">
+                        <span id="cdHours" class="block font-serif text-3xl sm:text-4xl font-bold text-burgundy-primary">00</span>
+                        <span class="text-[11px] uppercase tracking-widest text-burgundy-muted font-semibold mt-1 block">Hours</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3 sm:p-5 border border-burgundy-border shadow-sm">
+                        <span id="cdMinutes" class="block font-serif text-3xl sm:text-4xl font-bold text-burgundy-primary">00</span>
+                        <span class="text-[11px] uppercase tracking-widest text-burgundy-muted font-semibold mt-1 block">Minutes</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3 sm:p-5 border border-burgundy-border shadow-sm">
+                        <span id="cdSeconds" class="block font-serif text-3xl sm:text-4xl font-bold text-burgundy-primary">00</span>
+                        <span class="text-[11px] uppercase tracking-widest text-burgundy-muted font-semibold mt-1 block">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. OUR LOVE STORY SECTION (#story)
+         ===================================================================== -->
+    <section id="story" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-burgundy-blush/55 border-t border-burgundy-border">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="font-script text-3xl sm:text-4xl text-burgundy-primary block mb-1">Our Love Story</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-ink font-medium mb-3">
+                    A Love Written in God's Perfect Time
+                </h2>
+                <div class="w-16 h-0.5 bg-burgundy-gold/60 mx-auto"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-7 sm:p-12 border border-burgundy-border shadow-sm space-y-6 text-burgundy-ink text-base sm:text-lg leading-relaxed reveal">
+                <p>
+                    Our story began during our college years. We came from different schools, and little did we know that our paths would cross for a reason. Perhaps God already had a different plan for us, even when we didn't see it yet.
+                </p>
+                <p>
+                    Back then, we barely entertained each other. Life went on, and our paths went in different directions. But after college, when we least expected it, we found our way back to each other. This time, things were different.
+                </p>
+                <p>
+                    Jazzle was already working, while I was in my final year of college, preparing to complete my on-the-job training. We were both growing, pursuing our own dreams, and embracing the paths life had given us. After months of getting to know each other and patiently waiting, we finally became a couple.
+                </p>
+                <p>
+                    Looking back, we believe it was never just a coincidence. It was God's plan unfolding in His perfect time.
+                </p>
+
+                <blockquote class="my-7 p-6 sm:p-8 rounded-2xl bg-burgundy-blush border-l-4 border-burgundy-primary text-center">
+                    <p class="font-serif italic text-2xl sm:text-3xl text-burgundy-ink mb-2">
+                        “When the time is right, I, the Lord, will make it happen.”
+                    </p>
+                    <cite class="not-italic text-xs uppercase tracking-[0.24em] text-burgundy-deep font-bold">
+                        — Isaiah 60:22
+                    </cite>
+                </blockquote>
+
+                <p>
+                    Now, after seven beautiful years of love, laughter, challenges, and countless memories, we are ready to take the next step. With grateful hearts and faith in God's guidance, we look forward to beginning a new chapter—not just as two people in love, but as husband and wife.
+                </p>
+
+                <p class="font-serif italic text-2xl sm:text-3xl text-burgundy-primary text-center pt-2">
+                    Seven years down, forever to go.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CAPTURED MOMENTS GALLERY (#moments) WITH LIGHTBOX MODAL
+         ===================================================================== -->
+    <section id="moments" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-burgundy-border">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-xl mx-auto mb-14 reveal">
+                <span class="font-script text-3xl sm:text-4xl text-burgundy-primary block mb-1">Seven Years Together</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-ink font-medium mb-3">Captured Moments</h2>
+                <div class="w-16 h-0.5 bg-burgundy-gold/60 mx-auto mb-3"></div>
+                <p class="text-burgundy-muted text-sm sm:text-base">
+                    Tap any photo card to view a larger keepsake frame.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <button
+                    type="button"
+                    data-lightbox-src="moment1.jpg"
+                    data-lightbox-fallback="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80"
+                    data-lightbox-caption="Found Our Way Back — After college, God's timing brought us together."
+                    class="group text-left rounded-3xl overflow-hidden bg-white border border-burgundy-border shadow-sm relative aspect-[4/5] cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-primary"
+                >
+                    <img
+                        id="moment1Img"
+                        src="moment1.jpg"
+                        alt="Lexter and Jazzle holding hands"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80';"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                    >
+                    <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-burgundy-ink/90 via-burgundy-ink/55 to-transparent text-white">
+                        <p class="font-serif text-xl leading-snug">Found Our Way Back</p>
+                        <p class="text-xs text-white/90 mt-1">Patiently growing side by side after college</p>
+                    </div>
+                </button>
+
+                <button
+                    type="button"
+                    data-lightbox-src="moment2.jpg"
+                    data-lightbox-fallback="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=1000&q=80"
+                    data-lightbox-caption="Seven Years of Faith & Laughter — Walking through milestones and dreams."
+                    class="group text-left rounded-3xl overflow-hidden bg-white border border-burgundy-border shadow-sm relative aspect-[4/5] cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-primary"
+                >
+                    <img
+                        id="moment2Img"
+                        src="moment2.jpg"
+                        alt="Couple walking together outdoors"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80';"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                    >
+                    <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-burgundy-ink/90 via-burgundy-ink/55 to-transparent text-white">
+                        <p class="font-serif text-xl leading-snug">Seven Years of Faith</p>
+                        <p class="text-xs text-white/90 mt-1">Anchored in grace, patience, and prayer</p>
+                    </div>
+                </button>
+
+                <button
+                    type="button"
+                    data-lightbox-src="moment3.jpg"
+                    data-lightbox-fallback="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80"
+                    data-lightbox-caption="Toward Forever — Ready for December 30, 2026 in Naujan, Oriental Mindoro."
+                    class="group sm:col-span-2 lg:col-span-1 text-left rounded-3xl overflow-hidden bg-white border border-burgundy-border shadow-sm relative aspect-[4/5] cursor-pointer focus:outline-none focus:ring-2 focus:ring-burgundy-primary"
+                >
+                    <img
+                        id="moment3Img"
+                        src="moment3.jpg"
+                        alt="Romantic golden hour engagement scene"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80';"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                    >
+                    <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-burgundy-ink/90 via-burgundy-ink/55 to-transparent text-white">
+                        <p class="font-serif text-xl leading-snug">Toward Forever</p>
+                        <p class="text-xs text-white/90 mt-1">Seven years down, forever to go</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal for Moments Gallery -->
+    <div id="momentsLightbox" class="hidden fixed inset-0 z-[9990] bg-burgundy-ink/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Photo Preview">
+        <div class="max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-burgundy-border relative">
+            <button
+                type="button"
+                id="closeLightboxBtn"
+                class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-burgundy-blush text-burgundy-ink border border-burgundy-border flex items-center justify-center shadow cursor-pointer"
+                aria-label="Close photo preview"
+            >
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="bg-burgundy-blush max-h-[70vh] flex items-center justify-center overflow-hidden">
+                <img id="lightboxImg" src="" alt="" class="w-full max-h-[70vh] object-contain">
+            </div>
+            <div class="p-5 sm:p-6 bg-white">
+                <p id="lightboxCaption" class="font-serif text-xl text-burgundy-ink text-center"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         6. ORDER OF EVENTS / SCHEDULE SECTION (#schedule)
+         ===================================================================== -->
+    <section id="schedule" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-burgundy-blush/55 border-t border-burgundy-border">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center max-w-xl mx-auto mb-14 reveal">
+                <span class="font-script text-3xl sm:text-4xl text-burgundy-primary block mb-1">Wedding Day</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-ink font-medium mb-3">Order of Events</h2>
+                <div class="w-16 h-0.5 bg-burgundy-gold/60 mx-auto mb-3"></div>
+                <p class="text-burgundy-muted text-sm sm:text-base">
+                    Wednesday, December 30, 2026 &bull; Naujan, Oriental Mindoro
+                </p>
+            </div>
+
+            <div class="space-y-5 reveal">
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-burgundy-border shadow-sm flex items-start sm:items-center gap-4 sm:gap-6">
+                    <div class="w-12 h-12 rounded-2xl bg-burgundy-blush text-burgundy-primary flex items-center justify-center shrink-0 border border-burgundy-border">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-burgundy-gold">1:30 PM</span>
+                        <h3 class="font-serif text-2xl text-burgundy-ink mt-0.5">Guest Arrival</h3>
+                        <p class="text-burgundy-muted text-sm mt-1">Guests arrive and take their seats at St. Arnold Janssen Chaplaincy in Inarawan, Naujan.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-burgundy-border shadow-sm flex items-start sm:items-center gap-4 sm:gap-6">
+                    <div class="w-12 h-12 rounded-2xl bg-burgundy-blush text-burgundy-primary flex items-center justify-center shrink-0 border border-burgundy-border">
+                        <i data-lucide="church" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-burgundy-gold">2:00 PM</span>
+                        <h3 class="font-serif text-2xl text-burgundy-ink mt-0.5">Holy Matrimony Ceremony</h3>
+                        <p class="text-burgundy-muted text-sm mt-1">Exchange of marriage vows and blessings at St. Arnold Janssen Chaplaincy, Inarawan, Naujan.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-burgundy-border shadow-sm flex items-start sm:items-center gap-4 sm:gap-6">
+                    <div class="w-12 h-12 rounded-2xl bg-burgundy-blush text-burgundy-primary flex items-center justify-center shrink-0 border border-burgundy-border">
+                        <i data-lucide="camera" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-burgundy-gold">3:30 PM</span>
+                        <h3 class="font-serif text-2xl text-burgundy-ink mt-0.5">Travel &amp; Cocktails</h3>
+                        <p class="text-burgundy-muted text-sm mt-1">Post-ceremony portraits, travel to La Prinsesa in Tigkan, Naujan, and welcome refreshments.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-burgundy-border shadow-sm flex items-start sm:items-center gap-4 sm:gap-6">
+                    <div class="w-12 h-12 rounded-2xl bg-burgundy-blush text-burgundy-primary flex items-center justify-center shrink-0 border border-burgundy-border">
+                        <i data-lucide="utensils" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-burgundy-gold">4:00 PM</span>
+                        <h3 class="font-serif text-2xl text-burgundy-ink mt-0.5">Reception Program &amp; Dinner</h3>
+                        <p class="text-burgundy-muted text-sm mt-1">Heartfelt messages, celebratory toast, and dinner celebration with family and friends at La Prinsesa.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-burgundy-border shadow-sm flex items-start sm:items-center gap-4 sm:gap-6">
+                    <div class="w-12 h-12 rounded-2xl bg-burgundy-blush text-burgundy-primary flex items-center justify-center shrink-0 border border-burgundy-border">
+                        <i data-lucide="wine" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-burgundy-gold">5:30 PM</span>
+                        <h3 class="font-serif text-2xl text-burgundy-ink mt-0.5">First Dance &amp; Celebration</h3>
+                        <p class="text-burgundy-muted text-sm mt-1">First dance as husband and wife and evening celebration honoring seven years of love.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. CEREMONY & RECEPTION VENUES SECTION (#venues)
+         ===================================================================== -->
+    <section id="venues" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-burgundy-border">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-xl mx-auto mb-14 reveal">
+                <span class="font-script text-3xl sm:text-4xl text-burgundy-primary block mb-1">Celebration Locations</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-ink font-medium mb-3">Ceremony &amp; Reception</h2>
+                <div class="w-16 h-0.5 bg-burgundy-gold/60 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                <!-- Ceremony Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-border shadow-sm flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-burgundy-blush text-burgundy-primary border border-burgundy-border text-xs uppercase tracking-widest font-bold mb-3">
+                            Ceremony &bull; 2:00 PM
+                        </span>
+                        <h3 class="font-serif text-3xl text-burgundy-ink font-medium">St. Arnold Janssen Chaplaincy</h3>
+                        <p class="text-burgundy-muted text-sm sm:text-base mt-2 flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-burgundy-primary shrink-0 mt-1"></i>
+                            <span>Inarawan, Naujan, Oriental Mindoro</span>
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a
+                            id="ceremonyMapsLink"
+                            href="https://maps.google.com/?q=St+Arnold+Janssen+Chaplaincy+Inarawan+Naujan+Oriental+Mindoro"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-burgundy-primary hover:bg-burgundy-deep text-white text-xs uppercase tracking-widest font-semibold transition"
+                        >
+                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                            <span>Google Maps</span>
+                        </a>
+                        <button
+                            type="button"
+                            id="copyCeremonyBtn"
+                            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-burgundy-blush hover:bg-burgundy-border/60 text-burgundy-ink border border-burgundy-border text-xs uppercase tracking-widest font-semibold transition cursor-pointer"
+                        >
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-burgundy-primary"></i>
+                            <span>Copy Address</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reception Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-border shadow-sm flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-burgundy-blush text-burgundy-primary border border-burgundy-border text-xs uppercase tracking-widest font-bold mb-3">
+                            Reception &bull; 3:30 PM
+                        </span>
+                        <h3 class="font-serif text-3xl text-burgundy-ink font-medium">La Prinsesa</h3>
+                        <p class="text-burgundy-muted text-sm sm:text-base mt-2 flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-burgundy-primary shrink-0 mt-1"></i>
+                            <span>Tigkan, Naujan, Oriental Mindoro</span>
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a
+                            id="receptionMapsLink"
+                            href="https://maps.google.com/?q=La+Prinsesa+Tigkan+Naujan+Oriental+Mindoro"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-burgundy-primary hover:bg-burgundy-deep text-white text-xs uppercase tracking-widest font-semibold transition"
+                        >
+                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                            <span>Google Maps</span>
+                        </a>
+                        <button
+                            type="button"
+                            id="copyReceptionBtn"
+                            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-burgundy-blush hover:bg-burgundy-border/60 text-burgundy-ink border border-burgundy-border text-xs uppercase tracking-widest font-semibold transition cursor-pointer"
+                        >
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-burgundy-primary"></i>
+                            <span>Copy Address</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. ATTIRE & DRESS CODE SECTION (#dresscode)
+         ===================================================================== -->
+    <section id="dresscode" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-burgundy-blush/55 border-t border-burgundy-border">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center max-w-xl mx-auto mb-12 reveal">
+                <span class="font-script text-3xl sm:text-4xl text-burgundy-primary block mb-1">Attire Guide</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-ink font-medium mb-3">Burgundy &amp; Related Shades</h2>
+                <div class="w-16 h-0.5 bg-burgundy-gold/60 mx-auto mb-4"></div>
+                <p class="text-burgundy-muted text-sm sm:text-base">
+                    We kindly request our guests to wear formal or semi-formal attire in <strong>Burgundy</strong> and its harmonious related shades below.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-burgundy-border shadow-sm reveal">
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-5 text-center">
+                    <div class="flex flex-col items-center p-3 rounded-2xl bg-burgundy-ivory border border-burgundy-border">
+                        <span class="w-12 h-12 rounded-full bg-[#6D1A36] border-2 border-white shadow-md mb-2.5" aria-hidden="true"></span>
+                        <span class="text-sm font-bold text-burgundy-ink">Burgundy</span>
+                        <span class="text-[11px] text-burgundy-muted font-medium mt-0.5">#6D1A36</span>
+                    </div>
+
+                    <div class="flex flex-col items-center p-3 rounded-2xl bg-burgundy-ivory border border-burgundy-border">
+                        <span class="w-12 h-12 rounded-full bg-[#4A0E23] border-2 border-white shadow-md mb-2.5" aria-hidden="true"></span>
+                        <span class="text-sm font-bold text-burgundy-ink">Dark Merlot</span>
+                        <span class="text-[11px] text-burgundy-muted font-medium mt-0.5">#4A0E23</span>
+                    </div>
+
+                    <div class="flex flex-col items-center p-3 rounded-2xl bg-burgundy-ivory border border-burgundy-border">
+                        <span class="w-12 h-12 rounded-full bg-[#9E3B5A] border-2 border-white shadow-md mb-2.5" aria-hidden="true"></span>
+                        <span class="text-sm font-bold text-burgundy-ink">Rosewood</span>
+                        <span class="text-[11px] text-burgundy-muted font-medium mt-0.5">#9E3B5A</span>
+                    </div>
+
+                    <div class="flex flex-col items-center p-3 rounded-2xl bg-burgundy-ivory border border-burgundy-border">
+                        <span class="w-12 h-12 rounded-full bg-[#B86B82] border-2 border-white shadow-md mb-2.5" aria-hidden="true"></span>
+                        <span class="text-sm font-bold text-burgundy-ink">Dusty Mauve</span>
+                        <span class="text-[11px] text-burgundy-muted font-medium mt-0.5">#B86B82</span>
+                    </div>
+
+                    <div class="col-span-2 sm:col-span-1 flex flex-col items-center p-3 rounded-2xl bg-burgundy-ivory border border-burgundy-border">
+                        <span class="w-12 h-12 rounded-full bg-[#F8EFF2] border-2 border-burgundy-border shadow-md mb-2.5" aria-hidden="true"></span>
+                        <span class="text-sm font-bold text-burgundy-ink">Soft Blush</span>
+                        <span class="text-[11px] text-burgundy-muted font-medium mt-0.5">#F8EFF2</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         9. MONETARY BLESSING / LOVE GIFT SECTION (#gift)
+            Side-by-Side GCash QR & Bank QR Cards (Zero Add/Upload Buttons)
+         ===================================================================== -->
+    <section id="gift" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-burgundy-border">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="font-script text-3xl sm:text-4xl text-burgundy-primary block mb-1">With Grateful Hearts</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-burgundy-ink font-medium mb-3">Monetary Blessing &amp; Love Gift</h2>
+                <div class="w-16 h-0.5 bg-burgundy-gold/60 mx-auto mb-4"></div>
+                <p class="text-burgundy-muted text-sm sm:text-base leading-relaxed">
+                    Your presence and prayers are our greatest blessing as we begin our new chapter together. If you wish to honor us with a <strong>monetary blessing</strong>, we deeply appreciate your generosity and kindly remind you to write the <strong>purpose of your gift</strong>.
+                </p>
+            </div>
+
+            <!-- Copyable Gift-Purpose Pills -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-border shadow-sm mb-8 reveal">
+                <div class="flex items-center justify-center gap-2 text-burgundy-primary font-bold text-xs uppercase tracking-widest mb-2">
+                    <i data-lucide="gift" class="w-4 h-4 text-burgundy-gold"></i>
+                    <span>Please Include the Purpose of Your Gift</span>
+                </div>
+                <p class="text-center text-burgundy-ink text-sm sm:text-base mb-5">
+                    Tap any purpose pill below to copy it for your envelope note or transfer reference:
+                </p>
+                <div class="flex flex-wrap justify-center gap-2.5">
+                    <button type="button" data-copy-note="For Honeymoon" class="purpose-pill-btn px-4 py-2.5 rounded-full bg-burgundy-blush hover:bg-burgundy-primary text-burgundy-ink hover:text-white border border-burgundy-border text-xs font-semibold transition cursor-pointer">
+                        For Honeymoon
+                    </button>
+                    <button type="button" data-copy-note="For Future House" class="purpose-pill-btn px-4 py-2.5 rounded-full bg-burgundy-blush hover:bg-burgundy-primary text-burgundy-ink hover:text-white border border-burgundy-border text-xs font-semibold transition cursor-pointer">
+                        For Future House
+                    </button>
+                    <button type="button" data-copy-note="For Family Car" class="purpose-pill-btn px-4 py-2.5 rounded-full bg-burgundy-blush hover:bg-burgundy-primary text-burgundy-ink hover:text-white border border-burgundy-border text-xs font-semibold transition cursor-pointer">
+                        For Family Car
+                    </button>
+                    <button type="button" data-copy-note="For Future Savings" class="purpose-pill-btn px-4 py-2.5 rounded-full bg-burgundy-blush hover:bg-burgundy-primary text-burgundy-ink hover:text-white border border-burgundy-border text-xs font-semibold transition cursor-pointer">
+                        For Future Savings
+                    </button>
+                </div>
+            </div>
+
+            <!-- Side-by-Side GCash QR & Bank QR Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <!-- GCash QR Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-border shadow-sm flex flex-col justify-between text-center space-y-5">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-burgundy-blush text-burgundy-primary border border-burgundy-border text-xs font-bold uppercase tracking-widest mb-2">
+                            E-Wallet
+                        </span>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-burgundy-ink">GCash QR</h3>
+
+                        <div class="max-w-[210px] mx-auto my-4 p-3 rounded-2xl bg-burgundy-ivory border border-burgundy-border shadow-inner">
+                            <img
+                                id="gcashQrImg"
+                                src="gcash-qr.jpg"
+                                alt="GCash QR Code for Lexter and Jazzle"
+                                onerror="this.classList.add('hidden'); document.getElementById('gcashQrFallback').classList.remove('hidden');"
+                                class="w-full aspect-square object-contain rounded-xl bg-white"
+                            >
+                            <div id="gcashQrFallback" class="hidden w-full aspect-square rounded-xl bg-white p-3 flex flex-col items-center justify-center border border-dashed border-burgundy-border">
+                                <svg viewBox="0 0 120 120" class="w-28 h-28 text-burgundy-primary" fill="currentColor" aria-hidden="true">
+                                    <path d="M10 10h34v34H10V10zm6 6v22h22V16H16zm6 6h10v10H22V22zm54-12h34v34H76V10zm6 6v22h22V16H82zm6 6h10v10H88V22zM10 76h34v34H10V76zm6 6v22h22V82H16zm6 6h10v10H22V88zm30-72h8v14h-8V16zm12 10h8v12h-8V26zm-12 18h18v8H52v-8zm-36 12h14v8H16v-8zm20 0h10v14H36V56zm16 4h14v8H52v-8zm20-4h12v12H72V56zm18 0h14v8H90v-8zM54 76h12v14H54V76zm18 6h14v8H72v-8zm20-4h12v16H92V78zM54 96h16v14H54V96zm22 2h12v12H76V98zm16 0h12v12H92V98z"/>
+                                </svg>
+                                <span class="text-[11px] font-semibold text-burgundy-muted mt-1">gcash-qr.jpg</span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-burgundy-muted mt-1">
+                            Account Name: <strong id="gcashNameDisplay" class="text-burgundy-ink">Lexter / Jazzle</strong>
+                        </p>
+                        <p class="text-sm text-burgundy-muted mt-0.5">
+                            Number: <strong id="gcashNumberDisplay" class="text-burgundy-ink">09XX-XXX-XXXX</strong>
+                        </p>
+                    </div>
+
+                    <button type="button" id="copyGcashBtn" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-burgundy-primary hover:bg-burgundy-deep text-white text-xs uppercase tracking-widest font-semibold transition cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copy GCash Number</span>
+                    </button>
+                </div>
+
+                <!-- Bank QR Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-burgundy-border shadow-sm flex flex-col justify-between text-center space-y-5">
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-burgundy-blush text-burgundy-primary border border-burgundy-border text-xs font-bold uppercase tracking-widest mb-2">
+                            Bank Transfer
+                        </span>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-burgundy-ink">Bank QR</h3>
+
+                        <div class="max-w-[210px] mx-auto my-4 p-3 rounded-2xl bg-burgundy-ivory border border-burgundy-border shadow-inner">
+                            <img
+                                id="bankQrImg"
+                                src="bank-qr.jpg"
+                                alt="Bank QR Code for Lexter and Jazzle"
+                                onerror="this.classList.add('hidden'); document.getElementById('bankQrFallback').classList.remove('hidden');"
+                                class="w-full aspect-square object-contain rounded-xl bg-white"
+                            >
+                            <div id="bankQrFallback" class="hidden w-full aspect-square rounded-xl bg-white p-3 flex flex-col items-center justify-center border border-dashed border-burgundy-border">
+                                <svg viewBox="0 0 120 120" class="w-28 h-28 text-burgundy-deep" fill="currentColor" aria-hidden="true">
+                                    <path d="M10 10h34v34H10V10zm6 6v22h22V16H16zm6 6h10v10H22V22zm54-12h34v34H76V10zm6 6v22h22V16H82zm6 6h10v10H88V22zM10 76h34v34H10V76zm6 6v22h22V82H16zm6 6h10v10H22V88zm32-74h14v10H54V14zm-2 16h8v14h-8V30zm14 4h8v14h-8V34zM14 54h16v10H14V54zm22 2h12v10H36V56zm18-2h14v12H54V54zm20 4h10v12H74V58zm16-4h14v10H90V54zM52 74h14v10H52V74zm20 4h12v12H72V78zm18-2h14v14H90V76zM52 92h10v18H52V92zm16 4h16v14H68V96zm22 0h14v14H90V96z"/>
+                                </svg>
+                                <span class="text-[11px] font-semibold text-burgundy-muted mt-1">bank-qr.jpg</span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-burgundy-muted mt-1">
+                            Bank: <strong id="bankNameDisplay" class="text-burgundy-ink">BDO / BPI</strong>
+                        </p>
+                        <p class="text-sm text-burgundy-muted mt-0.5">
+                            Account Name: <strong id="bankAccountNameDisplay" class="text-burgundy-ink">Lexter / Jazzle</strong>
+                        </p>
+                        <p class="text-sm text-burgundy-muted mt-0.5">
+                            Account #: <strong id="bankNumberDisplay" class="text-burgundy-ink">XXXX-XXXX-XXXX</strong>
+                        </p>
+                    </div>
+
+                    <button type="button" id="copyBankBtn" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-burgundy-blush hover:bg-burgundy-border/60 text-burgundy-ink border border-burgundy-border text-xs uppercase tracking-widest font-semibold transition cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 text-burgundy-primary"></i>
+                        <span>Copy Bank Account #</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         10. CLOSING FAREWELL CARD & FOOTER
+         ===================================================================== -->
+    <footer class="py-20 sm:py-24 px-4 sm:px-6 bg-burgundy-blush/55 border-t border-burgundy-border">
+        <div class="max-w-3xl mx-auto text-center bg-white rounded-3xl p-8 sm:p-12 border border-burgundy-border shadow-sm reveal">
+            <span class="font-script text-4xl sm:text-5xl text-burgundy-primary block mb-2">See You on December 30, 2026</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-burgundy-ink font-medium mb-3">
+                December 30, 2026 &bull; 2:00 PM
+            </h2>
+            <p class="text-burgundy-muted text-sm sm:text-base max-w-xl mx-auto mb-6 leading-relaxed">
+                Thank you for walking alongside us through seven years of faith, laughter, and prayers. We look forward to celebrating with you in Naujan, Oriental Mindoro.
+            </p>
+            <div class="font-serif italic text-2xl sm:text-3xl text-burgundy-primary font-medium">
+                Seven years down, forever to go. — Lexter &amp; Jazzle
+            </div>
+        </div>
+
+        <p class="text-center text-xs uppercase tracking-[0.22em] text-burgundy-muted font-semibold mt-10">
+            Lexter &amp; Jazzle &bull; December 30, 2026 &bull; Naujan, Oriental Mindoro
+        </p>
+    </footer>
+
+    <!-- =====================================================================
+         11. FLOATING BOTTOM-RIGHT CONTROLS (MUSIC & AUTO-SCROLL)
+         ===================================================================== -->
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-wrap items-center justify-end gap-2 max-w-[94vw]">
+        <button
+            type="button"
+            id="musicToggleBtn"
+            class="flex items-center gap-2 px-4 py-3 rounded-full bg-burgundy-primary hover:bg-burgundy-deep text-white shadow-xl border border-burgundy-deep text-xs font-semibold tracking-wide transition cursor-pointer"
+            aria-label="Play or Pause Palagi — TJ Monterde"
+        >
+            <i id="musicIcon" data-lucide="play" class="w-4 h-4"></i>
+            <span id="musicStatusLabel">Palagi — TJ Monterde</span>
+        </button>
+
+        <button
+            type="button"
+            id="autoScrollToggleBtn"
+            class="flex items-center gap-2 px-4 py-3 rounded-full bg-white hover:bg-burgundy-blush text-burgundy-ink shadow-xl border border-burgundy-border text-xs font-semibold tracking-wide transition cursor-pointer"
+            aria-label="Toggle Slow Auto-Scroll"
+        >
+            <i data-lucide="chevrons-down" class="w-4 h-4 text-burgundy-primary"></i>
+            <span id="autoScrollStatusLabel">Auto-Scroll</span>
+        </button>
+    </div>
+
+    <!-- Subtle Status Toast -->
+    <div id="statusToast" class="hidden fixed top-20 right-4 sm:right-6 z-50 px-4 py-3 rounded-2xl bg-burgundy-deep text-white text-xs font-medium shadow-lg border border-white/15">
+        <span id="statusToastMsg">Copied!</span>
+    </div>
+
+    <!-- =====================================================================
+         SELF-CONTAINED APPLICATION LOGIC
+         ===================================================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            // -----------------------------------------------------------------
+            // 1. Apply EASY_SETUP values to DOM elements safely
+            // -----------------------------------------------------------------
+            try {
+                const heroImg = document.getElementById("heroPortraitImg");
+                const m1Img = document.getElementById("moment1Img");
+                const m2Img = document.getElementById("moment2Img");
+                const m3Img = document.getElementById("moment3Img");
+                const gcashQrImg = document.getElementById("gcashQrImg");
+                const bankQrImg = document.getElementById("bankQrImg");
+
+                if (heroImg && EASY_SETUP.heroPhoto) heroImg.src = EASY_SETUP.heroPhoto;
+                if (m1Img && EASY_SETUP.photo1) {
+                    m1Img.src = EASY_SETUP.photo1;
+                    if (m1Img.parentElement) m1Img.parentElement.setAttribute("data-lightbox-src", EASY_SETUP.photo1);
+                }
+                if (m2Img && EASY_SETUP.photo2) {
+                    m2Img.src = EASY_SETUP.photo2;
+                    if (m2Img.parentElement) m2Img.parentElement.setAttribute("data-lightbox-src", EASY_SETUP.photo2);
+                }
+                if (m3Img && EASY_SETUP.photo3) {
+                    m3Img.src = EASY_SETUP.photo3;
+                    if (m3Img.parentElement) m3Img.parentElement.setAttribute("data-lightbox-src", EASY_SETUP.photo3);
+                }
+                if (gcashQrImg && EASY_SETUP.gcashQrPhoto) gcashQrImg.src = EASY_SETUP.gcashQrPhoto;
+                if (bankQrImg && EASY_SETUP.bankQrPhoto) bankQrImg.src = EASY_SETUP.bankQrPhoto;
+
+                const gcashNameEl = document.getElementById("gcashNameDisplay");
+                const gcashNumEl = document.getElementById("gcashNumberDisplay");
+                const bankNameEl = document.getElementById("bankNameDisplay");
+                const bankAccNameEl = document.getElementById("bankAccountNameDisplay");
+                const bankNumEl = document.getElementById("bankNumberDisplay");
+
+                if (gcashNameEl) gcashNameEl.textContent = EASY_SETUP.gcashName;
+                if (gcashNumEl) gcashNumEl.textContent = EASY_SETUP.gcashNumber;
+                if (bankNameEl) bankNameEl.textContent = EASY_SETUP.bankName;
+                if (bankAccNameEl) bankAccNameEl.textContent = EASY_SETUP.bankAccountName;
+                if (bankNumEl) bankNumEl.textContent = EASY_SETUP.bankNumber;
+
+                const ceremonyMaps = document.getElementById("ceremonyMapsLink");
+                const receptionMaps = document.getElementById("receptionMapsLink");
+                if (ceremonyMaps && EASY_SETUP.ceremonyMapsUrl) ceremonyMaps.href = EASY_SETUP.ceremonyMapsUrl;
+                if (receptionMaps && EASY_SETUP.receptionMapsUrl) receptionMaps.href = EASY_SETUP.receptionMapsUrl;
+            } catch (e) {}
+
+            // Initialize Lucide icons safely
+            function refreshIcons() {
+                try {
+                    if (window.lucide && typeof window.lucide.createIcons === "function") {
+                        window.lucide.createIcons();
+                    }
+                } catch (e) {}
+            }
+            refreshIcons();
+
+            // -----------------------------------------------------------------
+            // 2. Toast & Clipboard Helpers
+            // -----------------------------------------------------------------
+            let toastTimer = null;
+            function showStatusToast(msg) {
+                try {
+                    const toast = document.getElementById("statusToast");
+                    const label = document.getElementById("statusToastMsg");
+                    if (!toast || !label) return;
+                    label.textContent = msg;
+                    toast.classList.remove("hidden");
+                    if (toastTimer) clearTimeout(toastTimer);
+                    toastTimer = setTimeout(function () {
+                        toast.classList.add("hidden");
+                    }, 3000);
+                } catch (e) {}
+            }
+
+            function copyWithFeedback(text, feedbackMsg) {
+                try {
+                    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                        navigator.clipboard.writeText(text).catch(function () {});
+                    }
+                } catch (e) {}
+                try {
+                    const ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.setAttribute("readonly", "");
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                } catch (e) {}
+                showStatusToast(feedbackMsg || "Copied to clipboard!");
+            }
+
+            // Copy Address, Gift-Purpose Pills, GCash & Bank Buttons
+            const copyCeremonyBtn = document.getElementById("copyCeremonyBtn");
+            if (copyCeremonyBtn) {
+                copyCeremonyBtn.addEventListener("click", function () {
+                    copyWithFeedback(
+                        EASY_SETUP.ceremonyName + ", " + EASY_SETUP.ceremonyAddress,
+                        "Ceremony address copied!"
+                    );
+                });
+            }
+
+            const copyReceptionBtn = document.getElementById("copyReceptionBtn");
+            if (copyReceptionBtn) {
+                copyReceptionBtn.addEventListener("click", function () {
+                    copyWithFeedback(
+                        EASY_SETUP.receptionName + ", " + EASY_SETUP.receptionAddress,
+                        "Reception address copied!"
+                    );
+                });
+            }
+
+            document.querySelectorAll(".purpose-pill-btn").forEach(function (pill) {
+                pill.addEventListener("click", function () {
+                    const note = this.getAttribute("data-copy-note") || this.textContent.trim();
+                    copyWithFeedback(note, "Copied purpose note: " + note);
+                });
+            });
+
+            const copyGcashBtn = document.getElementById("copyGcashBtn");
+            if (copyGcashBtn) {
+                copyGcashBtn.addEventListener("click", function () {
+                    copyWithFeedback(
+                        EASY_SETUP.gcashNumber,
+                        "GCash number copied (" + EASY_SETUP.gcashName + ")!"
+                    );
+                });
+            }
+
+            const copyBankBtn = document.getElementById("copyBankBtn");
+            if (copyBankBtn) {
+                copyBankBtn.addEventListener("click", function () {
+                    copyWithFeedback(
+                        EASY_SETUP.bankNumber,
+                        "Bank account # copied (" + EASY_SETUP.bankName + ")!"
+                    );
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 3. Moments Lightbox Modal Controller
+            // -----------------------------------------------------------------
+            const lightboxModal = document.getElementById("momentsLightbox");
+            const lightboxImg = document.getElementById("lightboxImg");
+            const lightboxCaption = document.getElementById("lightboxCaption");
+            const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+
+            function closeLightbox() {
+                if (lightboxModal) lightboxModal.classList.add("hidden");
+            }
+
+            document.querySelectorAll("[data-lightbox-src]").forEach(function (card) {
+                card.addEventListener("click", function () {
+                    const src = this.getAttribute("data-lightbox-src");
+                    const fallback = this.getAttribute("data-lightbox-fallback") || "";
+                    const cap = this.getAttribute("data-lightbox-caption") || "";
+                    if (lightboxImg && src) {
+                        lightboxImg.onerror = fallback ? function () {
+                            this.onerror = null;
+                            this.src = fallback;
+                        } : null;
+                        lightboxImg.src = src;
+                    }
+                    if (lightboxCaption) lightboxCaption.textContent = cap;
+                    if (lightboxModal) lightboxModal.classList.remove("hidden");
+                });
+            });
+
+            if (closeLightboxBtn) closeLightboxBtn.addEventListener("click", closeLightbox);
+            if (lightboxModal) {
+                lightboxModal.addEventListener("click", function (ev) {
+                    if (ev.target === lightboxModal) closeLightbox();
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 4. Safe Audio Engine ("Palagi — TJ Monterde" + Full-Band Fallback)
+            // -----------------------------------------------------------------
+            const audioEl = document.getElementById("weddingAudio");
+            const musicLabelEl = document.getElementById("musicStatusLabel");
+
+            let audioCtx = null;
+            let bandMasterGain = null;
+            let isMusicPlaying = false;
+            let usingHtmlAudio = false;
+            let bandBarTimer = null;
+            let bandSubTimers = [];
+            let bandBarIndex = 0;
+
+            const BEAT_SEC = 60 / 72;
+            const bandArrangement = [
+                { beats: 4, bass: [{ freq: 87.31, beat: 0, dur: 1.8, gain: 0.12 }, { freq: 130.81, beat: 2, dur: 1.5, gain: 0.09 }], pad: [174.61, 220.00, 261.63, 392.00], strums: [{ freqs: [174.61, 220.00, 261.63, 349.23], beat: 0, gain: 0.036 }, { freqs: [220.00, 261.63, 392.00], beat: 2, gain: 0.030 }] },
+                { beats: 4, bass: [{ freq: 110.00, beat: 0, dur: 1.8, gain: 0.12 }, { freq: 164.81, beat: 2, dur: 1.5, gain: 0.09 }], pad: [164.81, 220.00, 261.63, 329.63], strums: [{ freqs: [164.81, 220.00, 261.63, 329.63], beat: 0, gain: 0.036 }, { freqs: [196.00, 261.63, 329.63], beat: 2, gain: 0.030 }] },
+                { beats: 4, bass: [{ freq: 116.54, beat: 0, dur: 1.8, gain: 0.12 }, { freq: 174.61, beat: 2, dur: 1.5, gain: 0.09 }], pad: [174.61, 233.08, 293.66, 349.23], strums: [{ freqs: [174.61, 233.08, 293.66, 349.23], beat: 0, gain: 0.036 }, { freqs: [233.08, 293.66, 392.00], beat: 2, gain: 0.030 }] },
+                { beats: 4, bass: [{ freq: 130.81, beat: 0, dur: 1.8, gain: 0.12 }, { freq: 98.00, beat: 2, dur: 1.5, gain: 0.09 }], pad: [196.00, 220.00, 261.63, 329.63], strums: [{ freqs: [130.81, 220.00, 261.63, 329.63], beat: 0, gain: 0.036 }, { freqs: [196.00, 261.63, 329.63], beat: 2, gain: 0.030 }] }
+            ];
+
+            function ensureBandContext() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return false;
+                    if (!audioCtx) {
+                        audioCtx = new AudioCtx();
+                        bandMasterGain = audioCtx.createGain();
+                        bandMasterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+                        bandMasterGain.connect(audioCtx.destination);
+                    }
+                    if (audioCtx.state === "suspended") {
+                        audioCtx.resume().catch(function () {});
+                    }
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function playWarmVoice(freqs, durSec, peakGain, isPad) {
+                try {
+                    if (!audioCtx || !bandMasterGain || !isMusicPlaying || usingHtmlAudio) return;
+                    const now = audioCtx.currentTime;
+                    freqs.forEach(function (f, idx) {
+                        const start = isPad ? now : now + idx * 0.025;
+                        const osc = audioCtx.createOscillator();
+                        osc.type = idx % 2 === 0 ? "triangle" : "sine";
+                        osc.frequency.setValueAtTime(f, start);
+
+                        const lp = audioCtx.createBiquadFilter();
+                        lp.type = "lowpass";
+                        lp.frequency.setValueAtTime(isPad ? 880 : 1650, start);
+
+                        const gain = audioCtx.createGain();
+                        gain.gain.setValueAtTime(0.0001, start);
+                        gain.gain.linearRampToValueAtTime(peakGain, start + (isPad ? 0.25 : 0.015));
+                        gain.gain.exponentialRampToValueAtTime(0.0004, start + Math.max(0.5, durSec));
+
+                        osc.connect(lp);
+                        lp.connect(gain);
+                        gain.connect(bandMasterGain);
+                        osc.start(start);
+                        osc.stop(start + durSec + 0.08);
+                    });
+                } catch (e) {}
+            }
+
+            function clearBandTimers() {
+                if (bandBarTimer) {
+                    clearTimeout(bandBarTimer);
+                    bandBarTimer = null;
+                }
+                bandSubTimers.forEach(function (t) { clearTimeout(t); });
+                bandSubTimers = [];
+            }
+
+            function scheduleBandBar() {
+                if (!isMusicPlaying || usingHtmlAudio) return;
+                clearBandTimers();
+                try {
+                    const m = bandArrangement[bandBarIndex];
+                    const barDurSec = m.beats * BEAT_SEC;
+
+                    playWarmVoice(m.pad, barDurSec * 0.96, 0.024, true);
+
+                    m.bass.forEach(function (b) {
+                        bandSubTimers.push(setTimeout(function () {
+                            if (isMusicPlaying && !usingHtmlAudio) playWarmVoice([b.freq], b.dur * BEAT_SEC, b.gain, false);
+                        }, b.beat * BEAT_SEC * 1000));
+                    });
+
+                    m.strums.forEach(function (g) {
+                        bandSubTimers.push(setTimeout(function () {
+                            if (isMusicPlaying && !usingHtmlAudio) playWarmVoice(g.freqs, 1.35, g.gain, false);
+                        }, g.beat * BEAT_SEC * 1000));
+                    });
+
+                    bandBarIndex = (bandBarIndex + 1) % bandArrangement.length;
+                    bandBarTimer = setTimeout(scheduleBandBar, barDurSec * 1000);
+                } catch (e) {}
+            }
+
+            function syncMusicButtonUI(playing) {
+                try {
+                    if (musicLabelEl) {
+                        musicLabelEl.textContent = playing ? "Pause — Palagi" : (EASY_SETUP.musicTitle || "Palagi — TJ Monterde");
+                    }
+                    const iconEl = document.getElementById("musicIcon");
+                    if (iconEl) {
+                        iconEl.setAttribute("data-lucide", playing ? "pause" : "play");
+                        refreshIcons();
+                    }
+                } catch (e) {}
+            }
+
+            function fallbackToBandSynth() {
+                try {
+                    usingHtmlAudio = false;
+                    if (ensureBandContext()) {
+                        isMusicPlaying = true;
+                        syncMusicButtonUI(true);
+                        scheduleBandBar();
+                    } else {
+                        isMusicPlaying = false;
+                        syncMusicButtonUI(false);
+                    }
+                } catch (e) {}
+            }
+
+            if (audioEl) {
+                audioEl.addEventListener("error", function () {
+                    if (isMusicPlaying && usingHtmlAudio) {
+                        fallbackToBandSynth();
+                    }
+                });
+            }
+
+            function startMusic() {
+                try {
+                    const configuredSrc = (EASY_SETUP.musicFile || "").trim();
+                    if (configuredSrc && audioEl) {
+                        if (audioEl.getAttribute("src") !== configuredSrc) {
+                            audioEl.src = configuredSrc;
+                        }
+                        usingHtmlAudio = true;
+                        clearBandTimers();
+                        isMusicPlaying = true;
+                        syncMusicButtonUI(true);
+
+                        const playPromise = audioEl.play();
+                        if (playPromise && typeof playPromise.catch === "function") {
+                            playPromise.catch(function () {
+                                fallbackToBandSynth();
+                            });
+                        }
+                        return;
+                    }
+                    fallbackToBandSynth();
+                } catch (e) {
+                    fallbackToBandSynth();
+                }
+            }
+
+            function pauseMusic() {
+                try {
+                    isMusicPlaying = false;
+                    clearBandTimers();
+                    if (audioEl && !audioEl.paused) {
+                        audioEl.pause();
+                    }
+                    syncMusicButtonUI(false);
+                } catch (e) {}
+            }
+
+            const musicToggleBtn = document.getElementById("musicToggleBtn");
+            if (musicToggleBtn) {
+                musicToggleBtn.addEventListener("click", function () {
+                    if (isMusicPlaying) {
+                        pauseMusic();
+                    } else {
+                        startMusic();
+                    }
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 5. Gentle Slow Auto-Scroll Controller
+            // -----------------------------------------------------------------
+          	let isAutoScrolling = false;
+let autoScrollRaf = null;
+let scrollAccumulator = 0;
+let lastTimestamp = null;
+
+function startAutoScroll() {
+  if (isAutoScrolling) return;
+  isAutoScrolling = true;
+  scrollAccumulator = 0;
+  lastTimestamp = null;
+
+  // Prevent CSS scroll-behavior: smooth from blocking small step increments
+  document.documentElement.style.scrollBehavior = "auto";
+  document.body.style.scrollBehavior = "auto";
+
+  const btn = document.getElementById("autoScrollBtn");
+  if (btn) btn.textContent = "Auto-Scroll: ON";
+
+  // Pixels per second (adjust 38 to go faster or slower)
+  const speedPxPerSec = 38;
+
+  function step(timestamp) {
+    if (!isAutoScrolling) return;
+    if (lastTimestamp !== null) {
+      const deltaSeconds = (timestamp - lastTimestamp) / 1000;
+      scrollAccumulator += speedPxPerSec * deltaSeconds;
+
+      // Only scroll once at least 1 full pixel has accumulated (fixes mobile rounding)
+      if (scrollAccumulator >= 1) {
+        const move = Math.floor(scrollAccumulator);
+        window.scrollBy(0, move);
+        scrollAccumulator -= move;
+      }
+    }
+    lastTimestamp = timestamp;
+
+    // Stop automatically when reaching the bottom of the page
+    const atBottom =
+      window.innerHeight + Math.ceil(window.scrollY) >=
+      document.documentElement.scrollHeight - 2;
+
+    if (atBottom) {
+      stopAutoScroll();
+      return;
+    }
+
+    autoScrollRaf = requestAnimationFrame(step);
+  }
+
+  autoScrollRaf = requestAnimationFrame(step);
+}
+
+function stopAutoScroll() {
+  isAutoScrolling = false;
+  if (autoScrollRaf) {
+    cancelAnimationFrame(autoScrollRaf);
+    autoScrollRaf = null;
+  }
+  const btn = document.getElementById("autoScrollBtn");
+  if (btn) btn.textContent = "Auto-Scroll: OFF";
+}
+
+function toggleAutoScroll() {
+  if (isAutoScrolling) {
+    stopAutoScroll();
+  } else {
+    startAutoScroll();
+  }
+}
+
+// Pause auto-scroll gently when a guest manually touches or scrolls the screen
+["wheel", "touchstart", "keydown"].forEach((evt) => {
+  window.addEventListener(
+    evt,
+    () => {
+      if (isAutoScrolling) stopAutoScroll();
+    },
+    { passive: true }
+  );
+});
+            // -----------------------------------------------------------------
+            // 6. Reliable Welcome Overlay Dismissal (#openInviteBtn, #openSilentBtn, #skipOverlayLink)
+            // -----------------------------------------------------------------
+            let invitationOpened = false;
+            let autoScrollScheduledTimer = null;
+
+            function dismissWelcomeOverlayNow() {
+                try {
+                    const overlay = document.getElementById("welcomeOverlay");
+                    if (overlay) {
+                        overlay.style.display = "none";
+                        overlay.style.opacity = "0";
+                        overlay.style.pointerEvents = "none";
+                        overlay.classList.add("is-closed");
+                    }
+                } catch (e) {}
+
+                try {
+                    document.documentElement.style.overflow = "auto";
+                    document.documentElement.style.height = "auto";
+                    document.body.style.overflow = "auto";
+                    document.body.style.height = "auto";
+                    document.body.classList.remove("invitation-locked");
+                } catch (e) {}
+            }
+
+            function openInvitation(withMusic) {
+                // Step 1: Immediately hide overlay and unlock scrolling
+                dismissWelcomeOverlayNow();
+
+                if (invitationOpened) return;
+                invitationOpened = true;
+
+                // Step 2: Safely start music if requested
+                if (withMusic) {
+                    try {
+                        startMusic();
+                    } catch (e) {}
+                }
+
+                // Step 3: Start gentle slow auto-scroll after 600ms
+                if (autoScrollScheduledTimer) {
+                    clearTimeout(autoScrollScheduledTimer);
+                }
+                autoScrollScheduledTimer = setTimeout(function () {
+                    startSlowScroll();
+                }, 600);
+            }
+
+            const openInviteBtn = document.getElementById("openInviteBtn");
+            const openSilentBtn = document.getElementById("openSilentBtn");
+            const skipOverlayLink = document.getElementById("skipOverlayLink");
+
+            if (openInviteBtn) {
+                openInviteBtn.addEventListener("click", function (ev) {
+                    if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+                    openInvitation(true);
+                });
+            }
+
+            if (openSilentBtn) {
+                openSilentBtn.addEventListener("click", function (ev) {
+                    if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+                    openInvitation(false);
+                });
+            }
+
+            if (skipOverlayLink) {
+                skipOverlayLink.addEventListener("click", function (ev) {
+                    if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+                    openInvitation(false);
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 7. Mobile Menu & Smooth Section Navigation
+            // -----------------------------------------------------------------
+            const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+            const mobileMenu = document.getElementById("mobileMenu");
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener("click", function () {
+                    mobileMenu.classList.toggle("hidden");
+                });
+                document.querySelectorAll(".mobile-nav-link").forEach(function (item) {
+                    item.addEventListener("click", function () {
+                        mobileMenu.classList.add("hidden");
+                    });
+                });
+            }
+
+            function smoothAnchorScroll(targetY, durationMs) {
+                try {
+                    stopSlowScroll();
+                    const startY = window.scrollY || window.pageYOffset || 0;
+                    const delta = targetY - startY;
+                    let startTs = null;
+
+                    function easeInOut(t) {
+                        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+                    }
+
+                    function frame(ts) {
+                        if (!startTs) startTs = ts;
+                        const p = Math.min((ts - startTs) / durationMs, 1);
+                        window.scrollTo(0, startY + delta * easeInOut(p));
+                        if (p < 1) requestAnimationFrame(frame);
+                    }
+                    requestAnimationFrame(frame);
+                } catch (e) {}
+            }
+
+            document.querySelectorAll("a[data-smooth-link]").forEach(function (link) {
+                link.addEventListener("click", function (ev) {
+                    const href = this.getAttribute("href");
+                    if (!href || !href.startsWith("#")) return;
+                    const dest = document.querySelector(href);
+                    if (!dest) return;
+                    ev.preventDefault();
+                    const navHeight = document.getElementById("topNav") ? document.getElementById("topNav").offsetHeight : 72;
+                    const y = dest.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - navHeight;
+                    smoothAnchorScroll(y, 1200);
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 8. Live Countdown to December 30, 2026 at 2:00 PM
+            // -----------------------------------------------------------------
+            const weddingTargetMs = new Date(EASY_SETUP.weddingDateISO).getTime();
+            function tickCountdown() {
+                try {
+                    const daysEl = document.getElementById("cdDays");
+                    const hoursEl = document.getElementById("cdHours");
+                    const minsEl = document.getElementById("cdMinutes");
+                    const secsEl = document.getElementById("cdSeconds");
+                    if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+                    const diff = weddingTargetMs - Date.now();
+                    if (diff <= 0) {
+                        daysEl.textContent = "00";
+                        hoursEl.textContent = "00";
+                        minsEl.textContent = "00";
+                        secsEl.textContent = "00";
+                        return;
+                    }
+
+                    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                    daysEl.textContent = String(d).padStart(2, "0");
+                    hoursEl.textContent = String(h).padStart(2, "0");
+                    minsEl.textContent = String(m).padStart(2, "0");
+                    secsEl.textContent = String(s).padStart(2, "0");
+                } catch (e) {}
+            }
+            tickCountdown();
+            setInterval(tickCountdown, 1000);
+
+            // -----------------------------------------------------------------
+            // 9. Section Reveal Observer
+            // -----------------------------------------------------------------
+            try {
+                const reveals = document.querySelectorAll(".reveal");
+                if ("IntersectionObserver" in window) {
+                    const obs = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("is-visible");
+                            }
+                        });
+                    }, { threshold: 0.08 });
+                    reveals.forEach(function (el) { obs.observe(el); });
+                } else {
+                    reveals.forEach(function (el) { el.classList.add("is-visible"); });
+                }
+            } catch (e) {}
+        })();
+    </script>
+</body>
+</html>
